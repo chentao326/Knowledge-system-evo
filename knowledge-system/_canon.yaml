@@ -1,0 +1,92 @@
+# _canon.yaml — Knowledge System substrate, powered by Myco.
+# Schema: docs/architecture/L1_CONTRACT/canon_schema.md
+schema_version: "1"
+contract_version: "v0.4.0"
+synced_contract_version: "v0.4.0"
+
+identity:
+  substrate_id: "knowledge-system"
+  tags:
+    - "knowledge-system"
+    - "obsidian-vault"
+    - "zettelkasten"
+    - "compound-engineering"
+  entry_point: "MYCO.md"
+
+system:
+  write_surface:
+    allowed:
+      - "_canon.yaml"
+      - "MYCO.md"
+      - "notes/**"
+      - "docs/**"
+      - "knowledge/**"
+      - "raw/**"
+      - "outputs/**"
+      - "inspection/**"
+      - "schemas/**"
+      - "prompts/**"
+      - "tools/**"
+      - "skills/**"
+      - ".claude/**"
+      - ".claude-plugin/**"
+      - ".mcp.json"
+      - ".trae/**"
+  hard_contract:
+    rules_ref: "docs/architecture/L1_CONTRACT/protocol.md"
+    rule_count: 7
+
+versioning:
+  package_version_ref: "N/A"
+  pyproject_dynamic: false
+
+lint:
+  categories:
+    - mechanical
+    - shipped
+    - metabolic
+    - semantic
+  dimensions:
+    KS-L1: mechanical
+    KS-L2: mechanical
+    KS-L3: mechanical
+    KS-MB1: metabolic
+    KS-MB2: metabolic
+    KS-SE1: semantic
+    KS-SE2: semantic
+  exit_policy:
+    default: "mechanical:critical,shipped:critical,metabolic:never,semantic:never"
+  skeleton_downgrade:
+    marker: ".myco_state/autoseeded.txt"
+    affected_dimensions: []
+
+subsystems:
+  circulation:
+    doc: "docs/architecture/L2_DOCTRINE/circulation.md"
+    package: "N/A"
+  digestion:
+    doc: "docs/architecture/L2_DOCTRINE/digestion.md"
+    package: "N/A"
+  genesis:
+    doc: "docs/architecture/L2_DOCTRINE/genesis.md"
+    package: "N/A"
+  homeostasis:
+    doc: "docs/architecture/L2_DOCTRINE/homeostasis.md"
+    package: "N/A"
+  ingestion:
+    doc: "docs/architecture/L2_DOCTRINE/ingestion.md"
+    package: "N/A"
+
+commands:
+  manifest_ref: "N/A"
+
+metrics:
+  concept_count: 30
+  topic_count: 6
+  summary_count: 8
+  raw_count: 8
+  output_count: 5
+
+waves:
+  current: 1
+  log_ref: "docs/contract_changelog.md"

@@ -1,0 +1,5 @@
+{
+  "content": "Python Web 项目推荐结构：\n\n```\nmy-project/\n├── pyproject.toml\n├── src/\n│   └── my_package/\n│       ├── __init__.py\n│       ├── main.py\n│       ├── models/\n│       ├── routes/\n│       └── services/\n├── tests/\n│   ├── unit/\n│   └── integration/\n└── docs/\n```\n\n关键决策：\n- 使用 src layout 避免导入混乱\n- pyproject.toml 替代 setup.py（PEP 517/518）\n- Hatchling 或 Poetry 作为构建后端",
+  "tags": ["python", "web", "project-structure", "best-practice"],
+  "source": "seed-pack:python-web"
+}

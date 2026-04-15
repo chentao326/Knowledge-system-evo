@@ -1,0 +1,5 @@
+{
+  "content": "React 状态管理方案对比：\n\n- Context + useReducer：小型应用，内置方案\n- Zustand：轻量级，API 简洁\n- Jotai：原子化状态，细粒度更新\n- Redux Toolkit：大型应用，生态成熟\n- TanStack Query：服务端状态管理\n\n选型建议：\n- < 20 个组件：Context 足够\n- 20-100 个组件：Zustand 或 Jotai\n- > 100 个组件：Redux Toolkit\n- API 数据：TanStack Query",
+  "tags": ["react", "frontend", "state-management", "best-practice"],
+  "source": "seed-pack:react"
+}

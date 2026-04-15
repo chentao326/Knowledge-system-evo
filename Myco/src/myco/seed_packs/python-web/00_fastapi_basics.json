@@ -1,0 +1,5 @@
+{
+  "content": "FastAPI 是一个现代、高性能的 Python Web 框架，基于 Starlette 和 Pydantic。\n\n核心优势：\n- 自动生成 OpenAPI 文档\n- 原生 async/await 支持\n- 类型提示驱动的请求验证\n- 依赖注入系统\n\n常见陷阱：\n- 忘记在 async 路由中使用 await\n- Pydantic v1 和 v2 的 API 不兼容\n- CORS 中间件未配置导致跨域问题",
+  "tags": ["python", "web", "fastapi", "framework"],
+  "source": "seed-pack:python-web"
+}

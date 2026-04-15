@@ -1,0 +1,105 @@
+name: Knowledge System Lint
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'knowledge/**'
+      - 'raw/**'
+      - 'outputs/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'knowledge/**'
+      - 'raw/**'
+      - 'outputs/**'
+  schedule:
+    - cron: '0 9 * * 1'  # 每周一 9:00 UTC
+  workflow_dispatch:  # 允许手动触发
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Knowledge Lint
+        run: |
+          cd tools
+          python lint.py "${{ github.workspace }}" --format json > lint-report.json
+
+          # 检查是否有 error 级别问题
+          ERRORS=$(python -c "
+          import json
+          with open('lint-report.json') as f:
+              report = json.load(f)
+          print(report.get('total_errors', 0))
+          ")
+
+          if [ "$ERRORS" -gt 0 ]; then
+            echo "::error::$ERRORS lint errors found"
+            python lint.py "${{ github.workspace }}" --format markdown > lint-report.md
+            cat lint-report.md
+            exit 1
+          fi
+
+          echo "✅ Lint passed with no errors"
+        env:
+          PYTHONPATH: "${{ github.workspace }}/tools"
+
+      - name: Upload Lint Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-report
+          path: tools/lint-report.json
+          retention-days: 30
+
+      - name: Comment PR with Lint Results
+        if: github.event_name == 'pull_request' && always()
+        run: |
+          cd tools
+          python lint.py "${{ github.workspace }}" --format markdown > lint-report.md
+
+          # 使用 GitHub CLI 添加评论
+          gh pr comment ${{ github.event.pull_request.number }} --body-file lint-report.md || true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PYTHONPATH: "${{ github.workspace }}/tools"
+
+  hunger-check:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Hunger Scan
+        run: |
+          cd tools
+          python hunger.py "${{ github.workspace }}" --format markdown > hunger-report.md
+          cat hunger-report.md
+        env:
+          PYTHONPATH: "${{ github.workspace }}/tools"
+
+      - name: Upload Hunger Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hunger-report
+          path: tools/hunger-report.md
+          retention-days: 30

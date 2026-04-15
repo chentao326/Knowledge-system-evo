@@ -1,0 +1,5 @@
+{
+  "content": "React 核心概念：\n\n- 组件化：UI 拆分为可复用组件\n- 单向数据流：props 向下传递，events 向上冒泡\n- 虚拟 DOM：高效更新界面\n- Hooks：函数组件的状态管理\n\n核心 Hooks：\n- useState：局部状态\n- useEffect：副作用处理\n- useContext：跨组件状态\n- useReducer：复杂状态逻辑\n- useMemo/useCallback：性能优化",
+  "tags": ["react", "frontend", "framework", "hooks"],
+  "source": "seed-pack:react"
+}

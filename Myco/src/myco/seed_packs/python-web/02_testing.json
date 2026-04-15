@@ -1,0 +1,5 @@
+{
+  "content": "Python Web 测试最佳实践：\n\n1. 使用 pytest 作为测试框架\n2. 使用 httpx.AsyncClient 测试 async 路由\n3. 使用 fixtures 管理测试状态\n4. 集成测试使用 TestClient\n5. 单元测试 mock 外部依赖\n\n常见陷阱：\n- async 测试需要 pytest-asyncio\n- 数据库测试使用独立的测试数据库\n- 不要在测试中硬编码时间或随机值",
+  "tags": ["python", "web", "testing", "best-practice"],
+  "source": "seed-pack:python-web"
+}

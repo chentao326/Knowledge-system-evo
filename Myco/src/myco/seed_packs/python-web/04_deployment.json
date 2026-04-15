@@ -1,0 +1,5 @@
+{
+  "content": "Python Web 部署最佳实践：\n\n- 使用 Gunicorn + Uvicorn workers\n- Docker 多阶段构建减小镜像体积\n- 健康检查端点（/health）\n- 环境变量管理（不硬编码密钥）\n- 结构化日志（JSON 格式）\n\n性能优化：\n- 启用 response compression\n- 使用 connection pooling\n- 缓存频繁访问的数据\n- CDN 分发静态资源",
+  "tags": ["python", "web", "deployment", "devops"],
+  "source": "seed-pack:python-web"
+}

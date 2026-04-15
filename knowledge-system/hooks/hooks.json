@@ -1,0 +1,27 @@
+{
+  "description": "Knowledge System boot and session-end rituals powered by Myco.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "myco --json hunger --execute"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "myco --json session-end"
+          }
+        ]
+      }
+    ]
+  }
+}

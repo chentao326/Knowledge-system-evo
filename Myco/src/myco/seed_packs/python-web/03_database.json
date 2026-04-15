@@ -1,0 +1,5 @@
+{
+  "content": "Python Web 数据库选型：\n\n- SQLAlchemy 2.0：ORM + Core，支持 async\n- Tortoise ORM：async-first Django-style ORM\n- Piccolo：轻量级 async ORM\n\n迁移工具：\n- Alembic（SQLAlchemy 生态）\n- Aerich（Tortoise 生态）\n\n常见陷阱：\n- 连接池配置不当导致连接泄漏\n- N+1 查询问题\n- 事务隔离级别选择错误\n- 忘记在 async 上下文中使用 async session",
+  "tags": ["python", "web", "database", "best-practice"],
+  "source": "seed-pack:python-web"
+}

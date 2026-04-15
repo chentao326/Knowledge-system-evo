@@ -1,0 +1,10 @@
+{
+  "plugins": [
+    {
+      "name": "myco",
+      "description": "Myco cognitive substrate for Knowledge System.",
+      "version": "0.4.1",
+      "author": "Yanjun"
+    }
+  ]
+}

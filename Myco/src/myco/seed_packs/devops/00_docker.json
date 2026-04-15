@@ -1,0 +1,5 @@
+{
+  "content": "Docker 最佳实践：\n\n1. 多阶段构建减小镜像体积\n2. 使用 .dockerignore 排除不必要文件\n3. 不以 root 用户运行容器\n4. 利用构建缓存（COPY 依赖文件先于源代码）\n5. 使用健康检查（HEALTHCHECK 指令）\n\n常见陷阱：\n- 镜像体积过大（使用 alpine/slim 基础镜像）\n- 层过多（合并 RUN 指令）\n- 密钥硬编码在 Dockerfile 中\n- 未设置资源限制",
+  "tags": ["devops", "docker", "best-practice"],
+  "source": "seed-pack:devops"
+}

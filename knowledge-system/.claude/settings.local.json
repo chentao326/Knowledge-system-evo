@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__myco__myco_hunger",
+      "mcp__myco__myco_eat",
+      "mcp__myco__myco_sense",
+      "mcp__myco__myco_forage",
+      "mcp__myco__myco_reflect",
+      "mcp__myco__myco_digest",
+      "mcp__myco__myco_distill",
+      "mcp__myco__myco_perfuse",
+      "mcp__myco__myco_propagate",
+      "mcp__myco__myco_immune",
+      "mcp__myco__myco_session_end",
+      "mcp__myco__myco_health",
+      "mcp__myco__myco_inspect",
+      "mcp__myco__myco_seed",
+      "mcp__myco__myco_tour",
+      "mcp__myco__myco_output",
+      "mcp__myco__myco_genesis"
+    ]
+  }
+}

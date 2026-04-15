@@ -1,0 +1,5 @@
+{
+  "content": "React 性能优化：\n\n1. React.memo：避免不必要的重渲染\n2. useMemo/useCallback：缓存计算结果和回调\n3. 代码分割：React.lazy + Suspense\n4. 虚拟列表：react-window / react-virtuoso\n5. 图片优化：next/image 或原生 lazy loading\n\n常见陷阱：\n- 过早优化：先测量再优化\n- 不必要的 state：能用 props 就不用 state\n- useEffect 依赖数组遗漏\n- 在 render 中创建新对象/数组导致子组件重渲染",
+  "tags": ["react", "frontend", "performance", "best-practice"],
+  "source": "seed-pack:react"
+}

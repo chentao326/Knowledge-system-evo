@@ -1,0 +1,14 @@
+{
+  "name": "myco",
+  "version": "0.4.1",
+  "description": "Myco cognitive substrate for the Knowledge System vault.",
+  "author": "Yanjun",
+  "mcp": {
+    "command": "mcp-server-myco"
+  },
+  "hooks": "hooks/hooks.json",
+  "skills": [
+    "skills/hunger/SKILL.md",
+    "skills/session-end/SKILL.md"
+  ]
+}

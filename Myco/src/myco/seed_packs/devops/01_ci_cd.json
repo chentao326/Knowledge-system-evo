@@ -1,0 +1,5 @@
+{
+  "content": "CI/CD 最佳实践：\n\nGitHub Actions 核心概念：\n- Workflows：自动化流程定义\n- Jobs：并行/串行任务\n- Steps：具体操作步骤\n- Runners：执行环境\n\n关键实践：\n- 使用 matrix 策略测试多版本\n- 缓存依赖加速构建\n- 使用 secrets 管理密钥\n- PR 触发 lint + test\n- main 分支触发 deploy\n\n常见陷阱：\n- 过长的 workflow 执行时间\n- 未设置超时和并发控制\n- 第三方 action 未锁定版本",
+  "tags": ["devops", "ci-cd", "github-actions", "best-practice"],
+  "source": "seed-pack:devops"
+}

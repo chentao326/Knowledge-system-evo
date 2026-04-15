@@ -1,0 +1,5 @@
+{
+  "content": "数据可视化最佳实践：\n\n工具选择：\n- Matplotlib：基础绑图，高度可定制\n- Seaborn：统计图表，API 更友好\n- Plotly：交互式图表\n- Altair：声明式语法\n\n原则：\n- 选择正确的图表类型（柱状图 vs 折线图 vs 散点图）\n- 避免彩虹色图（色盲不友好）\n- 标注清晰：标题、轴标签、图例\n- 数据墨水比最大化",
+  "tags": ["data-science", "visualization", "python", "best-practice"],
+  "source": "seed-pack:data-science"
+}
